@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business content (contact details, services, rate card, packages, terms, WhatsApp message wording) lives only in `src/lib/studio.ts`; pages import it. Why: one place to change a price or number.
+- All WhatsApp links are built with `waLink()` from `src/lib/studio.ts`, never hand-written URLs. Why: the number and encoding stay consistent and tested (`src/test/studio.test.ts`).
+- Shared site chrome and building blocks are in `src/components/site/`; Header, Footer and the floating WhatsApp button render once in `src/routes/__root.tsx`. Why: every page gets them.
+- The site is dark-only: tokens sit in `:root` in `src/styles.css` with no `.dark` block. Why: one cinematic theme, no toggle.
+- Images are generated stills stored as WebP in `src/assets/` and imported by pages. Why: small files, bundled URLs.
