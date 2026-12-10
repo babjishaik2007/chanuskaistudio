@@ -5,9 +5,9 @@ import { WhatsAppLink } from "@/components/site/Cta";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { STUDIO, WA } from "@/lib/studio";
 
-const TITLE = "Start Your Project — Chanu SK AI Studio";
+const TITLE = "Start Your Project — Ai Film Making World";
 const DESCRIPTION =
-  "Send your AI video requirement to Chanu SK AI Studio on WhatsApp (+91 9014791883) or fill out the quick project brief. Hyderabad, Bangalore, Vijayawada, Guntur.";
+  "Send your AI video requirement to Ai Film Making World on WhatsApp (+91 9014791883) or fill out the quick project brief. Hyderabad, Bangalore, Vijayawada, Guntur.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -56,6 +56,23 @@ function ContactPage() {
                   {STUDIO.phoneDisplay}
                 </a>
               </dd>
+            </div>
+            <div className="py-5">
+              <dt className="eyebrow">Instagram</dt>
+              <dd className="mt-2 text-lg">
+                <a
+                  href={STUDIO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary"
+                >
+                  {STUDIO.instagramHandle}
+                </a>
+              </dd>
+            </div>
+            <div className="py-5">
+              <dt className="eyebrow">Website</dt>
+              <dd className="mt-2 text-lg">{STUDIO.website}</dd>
             </div>
             <div className="py-5">
               <dt className="eyebrow">Service Locations</dt>

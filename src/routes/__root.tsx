@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Chanu SK AI Studio — AI Film & Video Production" },
+      { title: "Ai Film Making World — AI Film & Video Production" },
       { name: "description", content: "AI creative and digital production studio: AI films, commercial ads, kids' stories, reels and more. Hyderabad, Bangalore, Vijayawada, Guntur and Pan-India." },
-      { name: "author", content: "Chanu SK AI Studio" },
-      { property: "og:title", content: "Chanu SK AI Studio — AI Film & Video Production" },
+      { name: "author", content: "Ai Film Making World" },
+      { property: "og:title", content: "Ai Film Making World — AI Film & Video Production" },
       { property: "og:description", content: "AI creative and digital production studio: AI films, commercial ads, kids' stories, reels and more. Hyderabad, Bangalore, Vijayawada, Guntur and Pan-India." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

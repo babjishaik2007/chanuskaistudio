@@ -1,13 +1,18 @@
-// Single source for the studio's business content: contact details, services, rate card,
-// packages and terms. Pages read from here so a price or number changes in one place.
+// Single source for the studio's business content: contact details, services, reels and
+// packages. Pages read from here so a detail or number changes in one place.
 
 export const STUDIO = {
-  name: "Chanu SK AI Studio",
+  name: "Ai Film Making World",
   company: "Chanu SK Info Tech Pvt Ltd",
   phoneDisplay: "+91 9014791883",
   whatsappNumber: "919014791883",
   cities: ["Hyderabad", "Bangalore", "Vijayawada", "Guntur"],
   languages: "Telugu, English & Hindi",
+  website: "www.aifilmmakingworld.com",
+  websiteUrl: "https://www.aifilmmakingworld.com",
+  instagramHandle: "@chanusk_ai_film_maker",
+  instagramUrl: "https://www.instagram.com/chanusk_ai_film_maker/reels/",
+  designer: { name: "Babji Shaik", phone: "9848533345" },
 } as const;
 
 const GREETING = `Hello ${STUDIO.name}, `;
@@ -88,35 +93,31 @@ export const SUITE = [
   { title: "Social & VFX", detail: "Viral Reels, AI Avatars & Product Reveals" },
 ];
 
-export const SHOWCASE = [
-  {
-    id: "mythic",
-    tag: "AI Trailer",
-    duration: "02:30",
-    title: "Mythological & Action AI Short Film",
-    description:
-      "Consistent character design, cinematic lighting, VFX sequences, and orchestral sound design.",
-    image: "mythic",
-  },
-  {
-    id: "hospital",
-    tag: "Commercial Ad",
-    duration: "00:30",
-    title: "Multi-Specialty Hospital & Retail Promo",
-    description:
-      "AI presenter with natural Telugu & English voiceover, architectural visuals, and brand graphics.",
-    image: "hospital",
-  },
-  {
-    id: "kids",
-    tag: "Kids Custom",
-    duration: "01:00",
-    title: "Personalized Magical Adventure for Kids",
-    description:
-      "Custom animated story starring the child in a vibrant fantasy world tailored to parents' moral theme.",
-    image: "kids",
-  },
+/** Instagram reel codes shown in the showcase, newest first. */
+export const REELS = [
+  "DgvNMStuUkh",
+  "DgufHNOutwb",
+  "DgqT2gfTOVg",
+  "Dgos0dqpTSQ",
+  "Dgik1HLzNwH",
+  "DgVtZEwTpVY",
+  "DgSWyKZyPcg",
+  "DgNHpSposTw",
+  "DgDn7vETd5O",
+  "DgDg9jpS0tV",
+  "Df_lgsixvdT",
+  "Df-ZizevVsH",
 ] as const;
+
+/** Page of one reel on the studio's Instagram profile. */
+export function reelUrl(code: string): string {
+  return `https://www.instagram.com/chanusk_ai_film_maker/reel/${code}/`;
+}
+
+/** Address of Instagram's embeddable player for one reel. */
+export function reelEmbedUrl(code: string): string {
+  return `https://www.instagram.com/reel/${code}/embed/`;
+}
 
 export const PROCESS = [
   {
@@ -136,86 +137,21 @@ export const PROCESS = [
   },
 ];
 
-export type RateItem = { name: string; price: string; message?: string };
-export type RateCategory = { id: string; title: string; items: RateItem[] };
-
-export const RATE_CARD: RateCategory[] = [
-  {
-    id: "video-production",
-    title: "AI Video Production",
-    items: [
-      { name: "AI Reel (15–30 seconds)", price: "₹5,000" },
-      { name: "AI Reel (30–60 seconds)", price: "₹10,000" },
-      { name: "Cinematic AI Reel", price: "₹15,000" },
-      { name: "AI Promotional Video (1 minute)", price: "₹20,000" },
-      { name: "AI Commercial Advertisement (30 seconds)", price: "₹25,000" },
-      { name: "Premium AI Advertisement (60 seconds)", price: "₹50,000" },
-      { name: "AI Brand Film (2–3 minutes)", price: "₹75,000" },
-      { name: "Corporate AI Film (5 minutes)", price: "₹1,00,000" },
-    ],
-  },
-  {
-    id: "movie-entertainment",
-    title: "AI Movie & Entertainment Production",
-    items: [
-      { name: "AI Movie Poster", price: "₹5,000" },
-      { name: "AI Character Design", price: "₹5,000" },
-      { name: "AI Character Animation", price: "₹10,000 onwards" },
-      { name: "AI Movie Teaser (30–60 seconds)", price: "₹25,000" },
-      { name: "AI Movie Trailer (2–3 minutes)", price: "₹75,000" },
-      { name: "AI Short Film (5 minutes)", price: "₹1,00,000" },
-      { name: "AI Short Film (10 minutes)", price: "₹2,00,000" },
-      { name: "AI Short Film (20 minutes)", price: "₹3,50,000" },
-      {
-        name: "AI Feature Film",
-        price: "Custom quotation",
-        message: "I would like a custom quotation for an AI Feature Film.",
-      },
-    ],
-  },
-  {
-    id: "creative-services",
-    title: "AI Creative Services",
-    items: [
-      { name: "AI Image Generation (10 images)", price: "₹3,000" },
-      { name: "AI Celebrity-style Creative (subject to rights/consent)", price: "₹5,000" },
-      { name: "AI Digital Avatar", price: "₹10,000" },
-      { name: "AI Voice-over Production", price: "₹5,000 onwards" },
-      { name: "AI Music Video", price: "₹15,000 onwards" },
-      { name: "AI Logo Animation", price: "₹8,000" },
-      { name: "AI Product Advertisement", price: "₹15,000" },
-      { name: "AI Social Media Campaign", price: "₹25,000 onwards" },
-    ],
-  },
-];
-
-export const RATE_COUNT = RATE_CARD.reduce((n, c) => n + c.items.length, 0);
-
-/** Booking link for one rate card line, with the service and price pre-selected. */
-export function rateItemLink(item: RateItem): string {
-  if (item.message) return waLink(`${GREETING}${item.message}`);
-  const price = item.price.includes("onwards") ? ` (${item.price})` : ` - ${item.price}`;
-  return waLink(`${GREETING}I want to book: ${item.name}${price}`);
-}
-
 export const PACKAGES = [
   {
     name: "Starter",
-    price: "₹25,000",
     featured: false,
     features: ["5 AI Reels", "Basic AI creatives", "Editing and captions"],
-    href: waLink(`${GREETING}I want to book the STARTER Monthly Package (₹25,000/month).`),
+    href: waLink(`${GREETING}I would like a quote for the STARTER Monthly Package.`),
   },
   {
     name: "Professional",
-    price: "Contact for Quote",
     featured: true,
     features: ["10 AI Reels", "2 promotional videos", "Premium editing", "Creative direction"],
     href: waLink(`${GREETING}I would like a quote for the PROFESSIONAL Monthly Package.`),
   },
   {
     name: "Enterprise",
-    price: "Contact for Quote",
     featured: false,
     features: [
       "15–20 AI videos",
@@ -227,33 +163,9 @@ export const PACKAGES = [
   },
 ];
 
-export const TERMS = [
-  {
-    label: "Payment",
-    text: "50% advance, 30% after first-cut approval and 20% before final delivery.",
-  },
-  {
-    label: "Revisions",
-    text: "Two reasonable revision rounds included unless otherwise agreed. Extra revisions or scope changes may be charged.",
-  },
-  {
-    label: "Third-party costs",
-    text: "Voice artists, premium AI subscriptions, licensed music, stock assets and rendering may be extra.",
-  },
-  {
-    label: "Usage rights",
-    text: "Broadcast, OTT, theatrical, advertising and other commercial rights must be agreed in writing in the project quotation.",
-  },
-  { label: "Taxes", text: "GST extra, as applicable." },
-  {
-    label: "Final pricing",
-    text: "These are indicative starting rates. Final quotation depends on duration, complexity, scenes, character consistency and delivery specifications.",
-  },
-];
-
 export const ENQUIRY_CATEGORIES = [
-  "AI Reel / Social Media Video (₹5,000 – ₹15,000)",
-  "Business / Shop / Hospital Advertisement (₹20,000 – ₹50,000)",
+  "AI Reel / Social Media Video",
+  "Business / Shop / Hospital Advertisement",
   "AI Film / Short Film / Movie Trailer",
   "Custom Kids Story / Personal Event Video",
   "AI Creative (Avatar / Logo / Product Ad / Voiceover)",

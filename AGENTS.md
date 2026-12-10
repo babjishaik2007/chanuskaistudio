@@ -31,7 +31,9 @@ use the editor.
 
 ## Project rules
 
-- Business content (contact details, services, rate card, packages, terms, WhatsApp message wording) lives only in `src/lib/studio.ts`; pages import it. Why: one place to change a price or number.
+- Business content (name, contact and social links, services, Instagram reel codes, packages, designer credit, WhatsApp message wording) lives only in `src/lib/studio.ts`; pages import it. Why: one place to change a detail or number.
+- Showcase videos are Instagram reel embeds built with `reelEmbedUrl()` from the codes in `REELS`, lazy-loaded in a reserved 9:16 box. Why: the owner's videos live on Instagram, not in the project.
+- `/rate-card` stays only as a permanent redirect to `/`. Why: the page was published before it was removed.
 - All WhatsApp links are built with `waLink()` from `src/lib/studio.ts`, never hand-written URLs. Why: the number and encoding stay consistent and tested (`src/test/studio.test.ts`).
 - Shared site chrome and building blocks are in `src/components/site/`; Header, Footer and the floating WhatsApp button render once in `src/routes/__root.tsx`. Why: every page gets them.
 - The site is dark-only: tokens sit in `:root` in `src/styles.css` with no `.dark` block. Why: one cinematic theme, no toggle.

@@ -17,19 +17,23 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         Services
       </Link>
       <Link to="/" hash="showcase" onClick={onNavigate} className={linkClass}>
-        Showcase
+        Our Films
       </Link>
       <Link to="/" hash="process" onClick={onNavigate} className={linkClass}>
         How It Works
       </Link>
-      <Link
-        to="/rate-card"
+      <Link to="/" hash="packages" onClick={onNavigate} className={linkClass}>
+        Packages
+      </Link>
+      <a
+        href={STUDIO.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         onClick={onNavigate}
         className={linkClass}
-        activeProps={{ className: "text-primary" }}
       >
-        Rate Card
-      </Link>
+        Instagram
+      </a>
       <Link
         to="/contact"
         onClick={onNavigate}

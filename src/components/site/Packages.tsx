@@ -36,10 +36,7 @@ export function Packages() {
                 </span>
               ) : null}
               <h3 className="eyebrow">{plan.name}</h3>
-              <p className="mt-5 font-display text-4xl sm:text-5xl">{plan.price}</p>
-              <p className="mt-1 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-                per month
-              </p>
+              <p className="mt-5 font-display text-4xl sm:text-5xl">Monthly Plan</p>
               <ul className="mt-8 flex-1 space-y-3">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-3 text-sm">
@@ -53,7 +50,7 @@ export function Packages() {
                 variant={plan.featured ? "gold" : "outline"}
                 className="mt-10 w-full"
               >
-                Book on WhatsApp
+                Get a Quote on WhatsApp
               </WhatsAppLink>
             </article>
           ))}

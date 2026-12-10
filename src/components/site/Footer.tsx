@@ -36,22 +36,22 @@ export function Footer() {
             </li>
             <li>
               <Link to="/" hash="showcase" className={linkClass}>
-                Showcase
+                Our Films
               </Link>
             </li>
             <li>
-              <Link to="/rate-card" className={linkClass}>
-                Rate Card 2026
+              <Link to="/" hash="process" className={linkClass}>
+                How It Works
               </Link>
             </li>
             <li>
-              <Link to="/rate-card" hash="packages" className={linkClass}>
+              <Link to="/" hash="packages" className={linkClass}>
                 Monthly Packages
               </Link>
             </li>
             <li>
-              <Link to="/rate-card" hash="terms" className={linkClass}>
-                Terms & Conditions
+              <Link to="/contact" className={linkClass}>
+                Contact
               </Link>
             </li>
           </ul>
@@ -71,15 +71,42 @@ export function Footer() {
           <p className="mt-3 text-sm text-muted-foreground">
             {STUDIO.cities.join(" · ")} · Pan-India
           </p>
-          <Link to="/contact" className={`${linkClass} mt-3 inline-block`}>
-            Send a project requirement →
-          </Link>
+          <ul className="mt-4 space-y-3">
+            <li>
+              <a
+                href={STUDIO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Instagram {STUDIO.instagramHandle}
+              </a>
+            </li>
+            <li>
+              <a href={STUDIO.websiteUrl} className={linkClass}>
+                {STUDIO.website}
+              </a>
+            </li>
+            <li>
+              <Link to="/contact" className={linkClass}>
+                Send a project requirement →
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-xs text-muted-foreground lg:px-8">
-          © 2026 {STUDIO.name} ({STUDIO.company}). All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 py-6 pr-20 pl-5 text-xs text-muted-foreground sm:pr-48 lg:pl-8">
+          <p>
+            © 2026 {STUDIO.name} ({STUDIO.company}). All rights reserved.
+          </p>
+          <p>
+            Designed by <span className="text-foreground">{STUDIO.designer.name}</span>{" "}
+            <a href={`tel:+91${STUDIO.designer.phone}`} className="hover:text-primary">
+              {STUDIO.designer.phone}
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

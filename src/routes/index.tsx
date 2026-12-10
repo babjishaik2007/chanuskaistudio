@@ -2,9 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import heroImage from "@/assets/hero-cinema.webp";
-import showHospital from "@/assets/show-hospital.webp";
-import showKids from "@/assets/show-kids.webp";
-import showMythic from "@/assets/show-mythic.webp";
 import svcAvatar from "@/assets/svc-avatar.webp";
 import svcBusiness from "@/assets/svc-business.webp";
 import svcEvents from "@/assets/svc-events.webp";
@@ -14,10 +11,10 @@ import svcProduct from "@/assets/svc-product.webp";
 import { WhatsAppIcon } from "@/components/site/Brand";
 import { SectionHeading, WhatsAppLink, ctaSizes, ctaStyles } from "@/components/site/Cta";
 import { Packages } from "@/components/site/Packages";
-import { PROCESS, RATE_COUNT, SERVICES, SHOWCASE, STUDIO, SUITE, WA, waLink } from "@/lib/studio";
+import { PROCESS, REELS, SERVICES, STUDIO, SUITE, WA, reelEmbedUrl, reelUrl } from "@/lib/studio";
 import { cn } from "@/lib/utils";
 
-const TITLE = "Chanu SK AI Studio — Turning Imagination into Cinematic Reality";
+const TITLE = "Ai Film Making World — Turning Imagination into Cinematic Reality";
 const DESCRIPTION =
   "AI short films, trailers, shop and hospital commercials, custom kids' stories, reels and AI avatars. Book on WhatsApp — serving Hyderabad, Bangalore, Vijayawada, Guntur and Pan-India.";
 
@@ -45,8 +42,6 @@ const serviceImages = {
   product: svcProduct,
   avatar: svcAvatar,
 };
-
-const showcaseImages = { mythic: showMythic, hospital: showHospital, kids: showKids };
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -83,8 +78,8 @@ function Hero() {
               <WhatsAppIcon />
               Chat on WhatsApp (9014791883)
             </WhatsAppLink>
-            <Link to="/rate-card" className={cn(ctaStyles.outline, ctaSizes.lg)}>
-              Explore 2026 Rate Card
+            <Link to="/" hash="showcase" className={cn(ctaStyles.outline, ctaSizes.lg)}>
+              Watch Our AI Films
               <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -187,65 +182,63 @@ function Services() {
 
 function Showcase() {
   return (
-    <section id="showcase" className="border-y border-border bg-surface py-24 sm:py-32">
+    <section id="showcase" className="scroll-mt-20 border-y border-border bg-surface py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading
-          eyebrow="Portfolio Preview"
-          align="left"
-          title={
-            <>
-              Featured Production <em className="text-gold">Categories</em>
-            </>
-          }
-        >
-          Concept stills for the kinds of productions we create — ask us on WhatsApp for samples
-          in your category.
-        </SectionHeading>
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Our Work"
+            align="left"
+            title={
+              <>
+                Cinematic AI Films <em className="text-gold">from Our Studio</em>
+              </>
+            }
+          >
+            Watch our latest cinematic reels, straight from our Instagram {STUDIO.instagramHandle}.
+          </SectionHeading>
+          <a
+            href={STUDIO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(ctaStyles.gold, ctaSizes.lg, "shrink-0 self-start lg:self-auto")}
+          >
+            Follow on Instagram
+            <ArrowUpRight className="size-4" />
+          </a>
+        </div>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          {SHOWCASE.map((item, i) => (
-            <article
-              key={item.id}
-              className={cn(
-                "group relative isolate flex min-h-96 flex-col justify-end overflow-hidden rounded-3xl border border-border p-7 shadow-card",
-                i === 0 && "lg:col-span-3 lg:min-h-[32rem] lg:p-12",
-                i > 0 && "lg:col-span-1",
-                i === 1 && "lg:col-span-2",
-              )}
+        <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {REELS.map((code, i) => (
+            <li
+              key={code}
+              className="overflow-hidden rounded-3xl border border-border bg-card shadow-card"
             >
-              <img
-                src={showcaseImages[item.image]}
-                alt=""
-                loading="lazy"
-                width={1280}
-                height={720}
-                className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/55 to-transparent" />
-              <p className="font-mono text-xs tracking-[0.18em] text-primary uppercase">
-                {item.duration} • {item.tag}
-              </p>
-              <h3 className="mt-3 max-w-2xl font-display text-3xl leading-tight sm:text-4xl">
-                {item.title}
-              </h3>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground/80">
-                {item.description}
-              </p>
+              {/* Reserves the height of Instagram's player (header, 4:5 preview, likes bar) so the page does not jump. */}
+              <div className="relative overflow-hidden bg-background pb-[calc(125%+182px)]">
+                <iframe
+                  src={reelEmbedUrl(code)}
+                  title={`Cinematic AI reel ${i + 1} on Instagram`}
+                  loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="absolute inset-x-0 top-0 h-[calc(100%+14rem)] w-full border-0"
+                />
+              </div>
               <a
-                href={waLink(
-                  `Hello ${STUDIO.name}, I would like to see samples and discuss: ${item.title}.`,
-                )}
+                href={reelUrl(code)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-glow"
+                className="flex items-center justify-between gap-2 px-5 py-4 text-sm font-semibold text-primary hover:text-primary-glow"
               >
-                Ask for samples
+                <span>
+                  <span className="mr-2 font-mono text-xs text-muted-foreground">{two(i + 1)}</span>
+                  Open on Instagram
+                </span>
                 <ArrowUpRight className="size-4" />
-                <span className="sr-only">: {item.title}</span>
               </a>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -272,25 +265,6 @@ function Process() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-function RateCardTeaser() {
-  return (
-    <section className="border-y border-border bg-surface">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-8">
-        <div>
-          <p className="eyebrow">Transparent Pricing</p>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl">
-            Professional Rate Card 2026 — {RATE_COUNT} services, starting at ₹3,000
-          </h2>
-        </div>
-        <Link to="/rate-card" className={cn(ctaStyles.gold, ctaSizes.lg)}>
-          View Full Rate Card
-          <ArrowRight className="size-4" />
-        </Link>
       </div>
     </section>
   );
@@ -329,7 +303,6 @@ function Index() {
       <Services />
       <Showcase />
       <Process />
-      <RateCardTeaser />
       <Packages />
       <Closing />
     </>

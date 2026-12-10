@@ -2,46 +2,46 @@ import { describe, expect, it } from "vitest";
 
 import {
   ENQUIRY_CATEGORIES,
-  RATE_CARD,
-  RATE_COUNT,
+  PACKAGES,
+  REELS,
+  SERVICES,
+  STUDIO,
+  WA,
   enquiryLink,
-  rateItemLink,
+  reelEmbedUrl,
   validateEnquiry,
   waLink,
 } from "@/lib/studio";
 
 const text = (link: string) => new URL(link).searchParams.get("text");
-const find = (name: string) => {
-  const item = RATE_CARD.flatMap((c) => c.items).find((i) => i.name === name);
-  if (!item) throw new Error(`missing rate item ${name}`);
-  return item;
-};
 
 describe("WhatsApp booking links", () => {
   it("go to the studio's WhatsApp number", () => {
     expect(waLink("Hi")).toBe("https://wa.me/919014791883?text=Hi");
   });
 
-  it("pre-select the service and its fixed price", () => {
-    expect(text(rateItemLink(find("Cinematic AI Reel")))).toBe(
-      "Hello Chanu SK AI Studio, I want to book: Cinematic AI Reel - ₹15,000",
+  it("greet the studio by its name, Ai Film Making World", () => {
+    expect(text(WA.general)).toBe(
+      "Hello Ai Film Making World, I would like to discuss an AI video project.",
     );
   });
+});
 
-  it("show an 'onwards' price in brackets", () => {
-    expect(text(rateItemLink(find("AI Music Video")))).toBe(
-      "Hello Chanu SK AI Studio, I want to book: AI Music Video (₹15,000 onwards)",
-    );
+describe("site content", () => {
+  it("shows no prices anywhere in the business content", () => {
+    const all = JSON.stringify({ SERVICES, PACKAGES, ENQUIRY_CATEGORIES, STUDIO }) +
+      PACKAGES.map((p) => text(p.href)).join(" ");
+    expect(all).not.toMatch(/₹|Rs\.?\s?\d/);
   });
 
-  it("ask for a quotation for the feature film", () => {
-    expect(text(rateItemLink(find("AI Feature Film")))).toBe(
-      "Hello Chanu SK AI Studio, I would like a custom quotation for an AI Feature Film.",
-    );
+  it("embeds the 12 Instagram reels the owner chose", () => {
+    expect(REELS).toHaveLength(12);
+    expect(new Set(REELS).size).toBe(12);
+    expect(reelEmbedUrl(REELS[0])).toBe("https://www.instagram.com/reel/DgvNMStuUkh/embed/");
   });
 
-  it("list all 25 services", () => {
-    expect(RATE_COUNT).toBe(25);
+  it("credits the designer", () => {
+    expect(STUDIO.designer).toEqual({ name: "Babji Shaik", phone: "9848533345" });
   });
 });
 
